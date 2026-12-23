@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "detecteur-similarite"
+version = "0.1.0"
+description = "Détecteur de similarité entre codes sources (textuel, tokens, structure multi-langages)"
+requires-python = ">=3.10"
+dependencies = [
+    "pygments>=2.17",
+    "tree-sitter>=0.23",
+    "tree-sitter-python>=0.23",
+    "tree-sitter-java>=0.23",
+    "tree-sitter-c>=0.23",
+    "tree-sitter-cpp>=0.23",
+    "tree-sitter-javascript>=0.23",
+]
+
+[project.optional-dependencies]
+build = ["pyinstaller>=6.10"]
+
+[project.scripts]
+detecteur-similarite = "similarite.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "bibliotheque" }
+
+[tool.setuptools.packages.find]
+where = ["bibliotheque"]

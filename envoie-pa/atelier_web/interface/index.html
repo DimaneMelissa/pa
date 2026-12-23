@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sillage · atelier de similarité de code</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="bandeau">
+    <div class="identite">
+      <div class="monogramme" aria-hidden="true">S</div>
+      <div>
+        <h1>Sillage</h1>
+        <p>Atelier d'empreintes de similarité entre codes sources</p>
+      </div>
+    </div>
+    <div class="garde" role="note">
+      <span class="garde-titre">Mise en garde éthique</span>
+      <span id="avertissement">Un score élevé ne prouve pas un plagiat : il signale une ressemblance à vérifier par une personne.</span>
+    </div>
+  </header>
+
+  <nav class="etapes" id="etapes" aria-label="Étapes de l'atelier">
+    <button type="button" data-etape="1" class="actif"><span>1</span> Corpus</button>
+    <button type="button" data-etape="2"><span>2</span> Lentille</button>
+    <button type="button" data-etape="3"><span>3</span> Exploration</button>
+    <button type="button" data-etape="4"><span>4</span> Rapport</button>
+  </nav>
+
+  <main>
+    <!-- ÉTAPE 1 : corpus -->
+    <section class="panneau actif" id="etape-1">
+      <div class="titre-etape">
+        <h2>Composer le corpus</h2>
+        <p>Déposez vos fichiers ou chargez le jeu de démonstration, puis désignez la référence.</p>
+      </div>
+
+      <div class="grille-deux">
+        <article class="carte">
+          <div class="carte-entete">
+            <h3>Fichier de référence</h3>
+            <span class="badge">1 fichier</span>
+          </div>
+          <label class="depot" for="ref-fichier">
+            <input id="ref-fichier" type="file" accept=".py,.pyw,.java,.c,.h,.js,.mjs,.cjs,.jsx,.cpp,.cc,.cxx,.hpp">
+            <span class="depot-titre">Choisir un fichier source</span>
+            <span class="depot-aide" id="ref-nom">Aucun fichier sélectionné</span>
+          </label>
+          <div class="sep">ou prendre dans le corpus fourni</div>
+          <select id="ref-exemple" aria-label="Référence du corpus">
+            <option value="">— Choisir un exemple —</option>
+          </select>
+          <p class="note">Langages : Python, Java, C, JavaScript et C++ (optionnel). Fichiers vides ou à extension inconnue signalés.</p>
+        </article>
+
+        <article class="carte">
+          <div class="carte-entete">
+            <h3>Fichiers candidats</h3>
+            <span class="badge" id="nb-candidats">0 sélectionné</span>
+          </div>
+          <label class="depot" for="cand-fichiers">
+            <input id="cand-fichiers" type="file" multiple accept=".py,.pyw,.java,.c,.h,.js,.mjs,.cjs,.jsx,.cpp,.cc,.cxx,.hpp">
+            <span class="depot-titre">Ajouter des fichiers</span>
+            <span class="depot-aide">Sélection multiple possible</span>
+          </label>
+          <div class="liste-puces" id="liste-candidats">
+            <p class="vide">Aucun candidat pour l'instant.</p>
+          </div>
+          <div class="barre-outils">
+            <button type="button" class="bouton discret" id="charger-demo">Charger le corpus de démo</button>
+            <button type="button" class="bouton discret" id="tout-cocher">Tout cocher</button>
+            <button type="button" class="bouton discret" id="tout-decocher">Tout décocher</button>
+          </div>
+          <div class="catalogue" id="catalogue-exemples"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 2 : lentille -->
+    <section class="panneau" id="etape-2">
+      <div class="titre-etape">
+        <h2>Choisir une lentille</h2>
+        <p>Chaque lentille est un moteur indépendant : elle révèle un type de ressemblance différent.</p>
+      </div>
+      <div class="grille-trois" id="grille-lentilles"></div>
+      <div class="carte parametres">
+        <div class="carte-entete">
+          <h3>Réglages de la lentille</h3>
+          <span class="badge" id="lentille-active">texte</span>
+        </div>
+        <div class="champs-parametres" id="champs-parametres"></div>
+        <button type="button" class="bouton principal" id="lancer-analyse">Lancer l'analyse</button>
+        <p class="note" id="statut-analyse">Prêt.</p>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 3 : exploration -->
+    <section class="panneau" id="etape-3">
+      <div class="titre-etape">
+        <h2>Explorer les empreintes</h2>
+        <p>Sélectionnez un candidat pour voir son score, ses sous-scores, sa carte de chaleur et les zones communes.</p>
+      </div>
+      <div class="onglets-candidats" id="onglets-candidats"></div>
+      <div id="contenu-exploration" class="contenu-exploration">
+        <p class="vide">Lancez une analyse à l'étape 2 pour afficher les résultats.</p>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 4 : rapport -->
+    <section class="panneau" id="etape-4">
+      <div class="titre-etape">
+        <h2>Exporter le rapport</h2>
+        <p>Le rapport conservé inclut les scores, les sous-scores, les zones et la mise en garde éthique.</p>
+      </div>
+      <div class="grille-deux">
+        <article class="carte">
+          <div class="carte-entete"><h3>Synthèse de la campagne</h3></div>
+          <dl class="resume" id="resume-campagne">
+            <dt>État</dt><dd>Aucune analyse</dd>
+          </dl>
+        </article>
+        <article class="carte">
+          <div class="carte-entete"><h3>Format de sortie</h3></div>
+          <div class="formats">
+            <label><input type="radio" name="format" value="json" checked> <strong>JSON</strong> — complet et structuré</label>
+            <label><input type="radio" name="format" value="csv"> <strong>CSV</strong> — tableau pour tableur</label>
+            <label><input type="radio" name="format" value="html"> <strong>HTML</strong> — rapport autonome</label>
+          </div>
+          <button type="button" class="bouton principal" id="telecharger">Télécharger le rapport</button>
+          <p class="note">Aucune donnée n'est envoyée hors de votre machine : le serveur tourne sur 127.0.0.1.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="navigation">
+    <button type="button" class="bouton discret" id="precedent">← Précédent</button>
+    <span id="indication">Étape 1 sur 4</span>
+    <button type="button" class="bouton principal" id="suivant">Suivant →</button>
+  </footer>
+
+  <div class="bandeau-erreur" id="bandeau-erreur" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
